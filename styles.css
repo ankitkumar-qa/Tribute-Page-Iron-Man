@@ -12,12 +12,16 @@
     -webkit-box-sizing: border-box;
     -moz-box-sizing: border-box;
     box-sizing: border-box;
+}
+
+html {
     scroll-behavior: smooth;
+    scroll-padding-top: 75px;
 }
 
 body {
     width: 100%;
-    height: 100vh;
+    overflow-x: hidden;
     background-color: var(--black);
     font-family: 'Montserrat', sans-serif;
     color: var(--white);
@@ -73,6 +77,10 @@ nav a:hover {
     color: white;
 }
 
+nav a.active {
+    color: white;
+}
+
 nav a:active {
     color: red;
 }
@@ -82,6 +90,9 @@ nav img {
 }
 
 @media screen and (max-width: 450px) {
+    html {
+        scroll-padding-top: 110px;
+    }
     nav {
         flex-direction: column;
     }
@@ -92,7 +103,8 @@ nav img {
 
 .pages {
     padding: 10px;
-    padding-top: 50px;
+    padding-top: 75px;
+    min-height: 100vh;
     display: flex;
 }
 
@@ -127,7 +139,6 @@ nav img {
     padding-bottom: 2px;
     border-bottom: 1px dotted grey;
     font-weight: 500;
-    cursor: pointer;
 }
 
 .home-page .left-content {
@@ -137,6 +148,7 @@ nav img {
 
 .home-page .left-content img {
     width: 90%;
+    max-width: 600px;
     animation: boom 4s forwards;
     animation-delay: 0s;
 }
@@ -146,7 +158,6 @@ nav img {
         transform: scale(1);
     }
     90% {
-        z-index: 10;
         transform: scale(1.6);
     }
     100% {
@@ -164,7 +175,8 @@ nav img {
 }
 
 .about-page .right-content img {
-    width: 120%;
+    width: 100%;
+    max-width: 520px;
 }
 
 .social-links {
@@ -175,13 +187,18 @@ nav img {
     font-size: larger;
 }
 
-.social-links i {
+.social-links a {
     color: var(--light-grey);
+}
+
+.social-links a:hover {
+    color: var(--white);
 }
 
 .movies-page {
     padding: 10px 20px;
-    padding-top: 50px;
+    padding-top: 75px;
+    padding-bottom: 60px;
 }
 
 .movies-list {
@@ -194,15 +211,17 @@ nav img {
 }
 
 .movies-list li img {
+    display: block;
+    width: 220px;
+    height: auto;
     border-radius: 10px;
-    background-size: cover;
-    transition: all 0.5s;
+    border: 1px solid transparent;
+    transition: transform 0.5s;
 }
 
 .movies-list li img:hover {
-    transition: all 0.5s;
-    transform: scale(1.2);
-    border: 1px var(--dark-grey) solid;
+    transform: scale(1.1);
+    border-color: var(--dark-grey);
 }
 
 
@@ -211,11 +230,11 @@ nav img {
 @media screen and (max-width: 800px) {
     .pages {
         flex-direction: column;
-        margin-top: 20px;
-        padding: 0;
+        padding: 75px 0 0;
+        min-height: 0;
     }
     .padding {
-        padding-top: 70px;
+        padding-top: 30px;
     }
     .about-page {
         flex-direction: column-reverse;
@@ -238,5 +257,24 @@ nav img {
     }
     .movies-list li img {
         width: 135px;
+        height: auto;
+    }
+}
+
+@media (max-width: 450px) {
+    .pages {
+        padding-top: 110px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    .home-page .left-content img {
+        animation: none;
+    }
+    .movies-list li img {
+        transition: none;
     }
 }
